@@ -1,0 +1,15 @@
+import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { IaService } from './ia.service';
+import { CreateIaDto } from './dto/create-ia.dto';
+import { UpdateIaDto } from './dto/update-ia.dto';
+import { QuestionIaDto } from './dto/question-ia.dto';
+
+@Controller('ia')
+export class IaController {
+  constructor(private readonly iaService: IaService) {}
+
+  @Post()
+  create(@Body() QuestionIaDto: QuestionIaDto) {
+    return this.iaService.ask(QuestionIaDto);
+  }
+}
